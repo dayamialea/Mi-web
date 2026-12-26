@@ -1,0 +1,338 @@
+<!--
+  WEB DE DAYAMI ALEA · lista para pegar en systeme.io
+  Como usarla:
+  1. En tu pagina de la seccion Web, agrega un bloque de "Codigo personalizado" (HTML/JS) y pega TODO este archivo.
+  2. Sube tus 2 fotos al Administrador de archivos, copia sus links y pegalos en las 2 lineas FOTO_PORTADA y FOTO_SOBRE_MI de abajo.
+  3. Guarda y publica.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap");
+#hw {
+  --title: #3d2723;
+  --pink: #e8a3ad;
+    --coral: #800c2a;
+  --coral-dark: #5e0820;
+  --gold: #b77a25;
+  --cream: #fcf1e8;
+  --cream-alt: #f9dee2;
+  --ink: #3d2723;
+  --muted: #6e5650;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .10);
+}
+#hw, #hw *, #hw *::before, #hw *::after { box-sizing: border-box; }
+#hw {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.65;
+  font-size: 17px;
+}
+#hw h1, #hw h2, #hw h3, #hw .brand { font-family: 'Playfair Display', Georgia, serif; line-height: 1.15; margin: 0 0 .5em; }
+#hw h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); color: var(--title); }
+#hw h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); color: var(--title); }
+#hw h3 { font-size: 1.25rem; color: var(--title); }
+#hw em { color: var(--coral); font-style: italic; }
+#hw p { margin: 0 0 1em; }
+#hw .container { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+#hw .narrow { max-width: 760px; }
+#hw .center { text-align: center; margin-inline: auto; }
+#hw .muted { color: var(--muted); }
+#hw .small { font-size: .9rem; }
+#hw .eyebrow {
+  text-transform: uppercase; letter-spacing: .12em; font-size: .78rem;
+  font-weight: 600; color: var(--coral-dark); margin-bottom: .8rem;
+}
+#hw .lead { font-size: 1.15rem; color: var(--muted); }
+#hw .site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: rgba(252, 241, 232, .92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+#hw .nav { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; }
+#hw .brand { font-size: 1.3rem; font-weight: 700; color: var(--title); text-decoration: none; margin: 0; }
+#hw .menu { display: flex; align-items: center; gap: 1.4rem; }
+#hw .menu a { color: var(--ink); text-decoration: none; font-size: .95rem; }
+#hw .menu a:hover { color: var(--coral-dark); }
+#hw .nav-toggle { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--title); cursor: pointer; }
+#hw .btn {
+  display: inline-block; padding: .95rem 1.6rem; border-radius: 999px;
+  background: var(--coral); color: #fff !important; font-weight: 600; text-decoration: none;
+  transition: transform .15s, background .15s; border: 2px solid var(--coral);
+}
+#hw .btn:hover { background: var(--coral-dark); border-color: var(--coral-dark); transform: translateY(-2px); }
+#hw .btn-small { padding: .55rem 1.1rem; font-size: .9rem; }
+#hw .btn-ghost { background: transparent; color: var(--coral) !important; border-color: var(--coral); }
+#hw .btn-ghost:hover { background: var(--coral); color: #fff !important; border-color: var(--coral); }
+#hw .btn-light { background: #fff; color: var(--coral) !important; border-color: #fff; }
+#hw .btn-light:hover { background: var(--cream-alt); border-color: var(--cream-alt); }
+#hw .btn-outline-light { background: transparent; border-color: #fff; }
+#hw .btn-outline-light:hover { background: #fff; color: var(--coral) !important; border-color: #fff; }
+#hw .cta-row { display: flex; flex-wrap: wrap; gap: .9rem; margin: 1.6rem 0 1rem; }
+#hw .center-row { justify-content: center; }
+#hw .section { padding: clamp(2.5rem, 6vw, 4.2rem) 0; }
+#hw .section-alt { background: var(--cream-alt); }
+#hw .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: radial-gradient(circle at 85% 15%, rgba(232, 163, 173, .7) 0, transparent 55%), linear-gradient(180deg, #f9dee2, var(--cream)); }
+#hw .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+#hw .photo-placeholder {
+  aspect-ratio: 4 / 5; border-radius: 240px 240px var(--radius) var(--radius);
+  background: linear-gradient(160deg, var(--pink), var(--coral));
+  display: grid; place-items: center; color: #fff; font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; box-shadow: var(--shadow); overflow: hidden;
+}
+#hw .photo-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+#hw .checks { list-style: none; padding: 0; margin: 1.5rem 0; }
+#hw .checks li { position: relative; padding: .6rem 0 .6rem 2rem; border-bottom: 1px solid rgba(0, 0, 0, .1); }
+#hw .checks li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); }
+#hw .callout {
+  background: var(--pink); color: var(--title); padding: 1.5rem 1.8rem; border-radius: var(--radius);
+  font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-top: 2rem;
+}
+#hw .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; margin-top: 2.5rem; }
+#hw .card {
+  background: #fff; padding: 1.8rem 1.5rem; border-radius: var(--radius);
+  box-shadow: var(--shadow); position: relative;
+}
+#hw .num {
+  display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--coral); color: #fff; font-weight: 700; margin-bottom: 1rem;
+}
+#hw .offer { display: flex; flex-direction: column; }
+#hw .offer p { flex: 1; color: var(--muted); }
+#hw .offer.featured { background: var(--coral); }
+#hw .offer.featured h3, #hw .offer.featured p { color: #fff; }
+#hw .tag {
+  position: absolute; top: -.7rem; left: 1.2rem; background: var(--gold); color: #fff;
+  font-size: .72rem; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .08em;
+}
+#hw .link { color: var(--coral-dark); font-weight: 600; text-decoration: none; }
+#hw .featured .link { color: #fff; text-decoration: underline; }
+#hw .link:hover { text-decoration: underline; }
+#hw .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; align-items: center; }
+#hw .small-photo { border-radius: var(--radius); aspect-ratio: 1 / 1; }
+#hw details { background: #fff; border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: .8rem; box-shadow: var(--shadow); }
+#hw summary { cursor: pointer; font-weight: 600; color: var(--title); }
+#hw details p { margin: .8rem 0 0; color: var(--muted); }
+#hw .cta { background: linear-gradient(135deg, var(--coral), #a3173b); color: #fff; }
+#hw .cta h2 { color: #fff; }
+#hw .cta .lead { color: #f8e8d5; }
+#hw .cta em { color: #e8a3ad; }
+#hw .site-footer { background: var(--coral-dark); color: #f8e8d5; padding: 2rem 0; }
+#hw .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+#hw .foot p { margin: 0; }
+@media (max-width: 900px) {
+#hw .hero-grid, #hw .about { grid-template-columns: 1fr; }
+#hw .hero-card { max-width: 340px; margin-inline: auto; }
+#hw .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+#hw .nav-toggle { display: block; }
+#hw .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column;
+    align-items: flex-start; padding: 1rem; background: var(--cream); border-bottom: 1px solid rgba(0, 0, 0, .1);
+  }
+#hw .menu.open { display: flex; }
+}
+@media (max-width: 560px) {
+#hw .cards { grid-template-columns: 1fr; }
+}
+#hw .cards-7 { grid-template-columns: repeat(4, 1fr); }
+#hw .step { text-align: left; }
+#hw .step h3 { font-size: 1.1rem; }
+#hw .step p { color: var(--muted); margin: 0; font-size: .95rem; }
+#hw .letter {
+  display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--coral); color: #fff; font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1.5rem; margin-bottom: .9rem;
+}
+#hw .method-end { margin-top: 2rem; font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--title); }
+#hw .hero-card .photo-placeholder img { object-position: center top; }
+#hw .small-photo { aspect-ratio: 3 / 4; }
+#hw .small-photo img { object-position: 48% center; }
+@media (max-width: 900px) {
+#hw .cards-7 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+#hw .cards-7 { grid-template-columns: 1fr; }
+}
+#hw .cards-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) {
+#hw .cards-3 { grid-template-columns: 1fr; }
+}
+#hw{display:block;width:100%}
+#hw .site-header{position:relative}
+#hw p, #hw li{font-size:inherit}
+#hw img{border:0;max-width:100%}
+#hw h1, #hw h2, #hw h3{margin-top:0}
+</style>
+<div id="hw">
+<header class="site-header">
+  <div class="container nav">
+    <a href="#inicio" class="brand">Sé tu propia <em>Heroína</em></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu">
+      <a href="#historia">Reconoce tu historia</a>
+      <a href="#metodo">Método Heroína</a>
+      <a href="#ofertas">Cómo trabajar conmigo</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto" class="btn btn-small">Quiero empezar</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section id="inicio" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Para mujeres profesionales con el corazón roto</p>
+      <h1>Sé tu propia <em>Heroína</em>.</h1>
+      <p class="lead">No necesitas un príncipe azul que te salve. Tienes todo lo necesario para reconstruir tu vida, tu carrera y tu amor propio, y para que, si un día tienes una pareja, sea porque tú la eliges.</p>
+      <div class="cta-row">
+        <a href="#contacto" class="btn">Quiero empezar mi camino</a>
+        <a href="#metodo" class="btn btn-ghost">Conocer el Método Heroína</a>
+      </div>
+      <p class="small muted">Acompañamiento psicológico y estratégico · 15 años de experiencia</p>
+    </div>
+    <div class="hero-card">
+      <div class="photo-placeholder"><img data-slot="portada" src="" alt="Dayami Alea, psicóloga y creadora de Sé tu propia Heroína" width="800" height="1200"></div>
+    </div>
+  </div>
+</section>
+<section id="historia" class="section">
+  <div class="container narrow">
+    <p class="eyebrow">¿Te suena familiar?</p>
+    <h2>Eres capaz de dirigir un equipo, una empresa o un proyecto. Y aun así, esto te duele.</h2>
+    <ul class="checks">
+      <li>Cumples en el trabajo, pero por dentro te sientes sin fuerzas.</li>
+      <li>Piensas que, siendo profesional, deberías poder resolverlo sola.</li>
+      <li>Te da miedo pedir ayuda porque siempre eres la persona fuerte para todos.</li>
+      <li>Vuelves a repasar la relación una y otra vez buscando en qué fallaste.</li>
+      <li>Quieres recuperar tu energía, tu enfoque y tu confianza.</li>
+    </ul>
+    <p class="callout">Ser fuerte no significa hacerlo todo sola. Pedir acompañamiento es una decisión estratégica, y es exactamente lo que hacen las mujeres que se reconstruyen de verdad.</p>
+  </div>
+</section>
+<section id="metodo" class="section section-alt">
+  <div class="container">
+    <p class="eyebrow center">Mi forma de acompañarte</p>
+    <h2 class="center">Método <em>HEROÍNA</em></h2>
+    <p class="lead center narrow">Siete pasos para conectar contigo, volver a ti, elegirte y resurgir como el ave fénix, sin dejar de avanzar en tu carrera o tu empresa.</p>
+
+    <div class="cards cards-7">
+      <article class="card step"><span class="letter">H</span><h3>Honra tu historia</h3><p>Acepta tu pasado sin culpa y úsalo como base para tu crecimiento.</p></article>
+      <article class="card step"><span class="letter">E</span><h3>Empodérate desde el amor</h3><p>Construye una autoestima sólida basada en el respeto y la autovaloración.</p></article>
+      <article class="card step"><span class="letter">R</span><h3>Rompe con los patrones tóxicos</h3><p>Identifica y transforma las creencias limitantes que te mantienen atrapada.</p></article>
+      <article class="card step"><span class="letter">O</span><h3>Observa tu poder interior</h3><p>Reconéctate con tu esencia y descubre la fortaleza que siempre ha estado en ti.</p></article>
+      <article class="card step"><span class="letter">Í</span><h3>Inspírate en tu nueva versión</h3><p>Diseña la vida que mereces, sin miedo ni dependencia emocional.</p></article>
+      <article class="card step"><span class="letter">N</span><h3>Nutre tu bienestar emocional</h3><p>Desarrolla hábitos que fortalezcan tu equilibrio mental y físico.</p></article>
+      <article class="card step"><span class="letter">A</span><h3>Actúa con determinación</h3><p>Da pasos firmes hacia tu transformación, sin esperar validación externa.</p></article>
+    </div>
+    <p class="center narrow method-end">Un camino para conectar contigo, elegirte, reconstruirte y ser la heroína de tu propia historia.</p>
+  </div>
+</section>
+<section id="ofertas" class="section">
+  <div class="container">
+    <p class="eyebrow center">Tres formas de avanzar</p>
+    <h2 class="center">Elige por dónde empezar</h2>
+
+    <div class="cards cards-3">
+      <article class="card offer">
+        <span class="tag">Ebook gratis</span>
+        <h3>Reset Emocional Express</h3>
+        <p>Un ebook gratuito para dar el primer paso en privado. Llega a tu correo y lo lees cuando quieras.</p>
+        <a href="#contacto" class="link">Recibir el ebook gratis →</a>
+      </article>
+      <article class="card offer featured">
+        <span class="tag">Programa</span>
+        <h3>Heroína Inquebrantable</h3>
+        <p>Cuatro semanas en grupo, con clases en vivo y grabaciones, para recorrer el Método Heroína completo.</p>
+        <a href="#contacto" class="link">Unirme a la lista de espera →</a>
+      </article>
+      <article class="card offer">
+        <span class="tag">Libros</span>
+        <h3>Mis libros en Amazon</h3>
+        <p>Lecturas para volver a elegirte, en el orden que más te llame.</p>
+        <a href="#contacto" class="link">Ver mis libros →</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="sobre-mi" class="section section-alt">
+  <div class="container about">
+    <div class="photo-placeholder small-photo"><img data-slot="sobre" src="" alt="Dayami Alea escribiendo en su agenda" width="2000" height="1217"></div>
+    <div>
+      <p class="eyebrow">Sobre mí</p>
+      <h2>Hola, soy Dayami Alea</h2>
+      <p>Soy psicóloga con 15 años de experiencia acompañando a mujeres en sus procesos emocionales. Desde Illapel, Chile, hace 4 años emprendo con <strong>psicdayamialea</strong> y con la comunidad <strong>Sé tu propia Heroína</strong>.</p>
+      <p>Creé el Método Heroína porque sé que las mujeres profesionales necesitan algo distinto: empatía, claridad y una estrategia para volver a sí mismas sin dejar de avanzar en su carrera o su empresa.</p>
+      <p>Mi mensaje es simple: tienes todo para construir una vida que ames. No necesitas a nadie que te rescate; y si eliges tener a alguien a tu lado, que sea porque así lo decides tú.</p>
+    </div>
+  </div>
+</section>
+<section id="preguntas" class="section">
+  <div class="container narrow">
+    <p class="eyebrow center">Preguntas frecuentes</p>
+    <h2 class="center">Antes de dar el paso</h2>
+
+    <details>
+      <summary>¿Y si creo que puedo resolverlo sola?</summary>
+      <p>Seguro tienes muchas capacidades. Pero resolver un duelo amoroso no es un tema de inteligencia ni de fuerza de voluntad: hacerlo con acompañamiento es más rápido, más profundo y menos solitario.</p>
+    </details>
+    <details>
+      <summary>¿Esto es solo para mujeres que ya terminaron su relación?</summary>
+      <p>Es para mujeres que están atravesando o cerrando una ruptura o una relación tóxica, y quieren recuperar su bienestar y su enfoque.</p>
+    </details>
+    <details>
+      <summary>¿Necesito tiempo libre de sobra para participar?</summary>
+      <p>No. Todo está pensado para mujeres con agendas exigentes: formatos claros, prácticos y que puedes adaptar a tu ritmo.</p>
+    </details>
+    <details>
+      <summary>¿Es terapia psicológica?</summary>
+      <p>Mis programas y comunidad son espacios de acompañamiento y desarrollo personal. No reemplazan una terapia clínica ni la atención de urgencia en situaciones de riesgo.</p>
+    </details>
+    <details>
+      <summary>¿Dónde se realiza?</summary>
+      <p>Trabajo en línea, así que puedes participar desde cualquier lugar.</p>
+    </details>
+  </div>
+</section>
+<section id="contacto" class="section cta">
+  <div class="container narrow center">
+    <h2>Tu historia no termina aquí. <em>Empieza tu versión heroína.</em></h2>
+    <p class="lead">Escríbeme y cuéntame en qué momento estás. Te ayudo a elegir el mejor primer paso.</p>
+
+        <div class="cta-row center-row">
+      <a class="btn btn-light" id="wa-link" href="https://wa.me/56943525128?text=Hola%20Dayami%2C%20quiero%20saber%20m%C3%A1s%20sobre%20S%C3%A9%20tu%20propia%20Hero%C3%ADna" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+      <a class="btn btn-outline-light" href="https://instagram.com/psicdayamialea" target="_blank" rel="noopener">Seguirme en Instagram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container foot">
+    <p><strong>psicdayamialea</strong> · Sé tu propia Heroína</p>
+    <p class="small">Illapel, Coquimbo, Chile · © <span id="year">2026</span></p>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  /* 1) Pega aqui los links de tus fotos (los copias desde tu Administrador de archivos de systeme.io) */
+  var FOTO_PORTADA = "";   /* foto de la portada (la del traje turquesa) */
+  var FOTO_SOBRE_MI = "";  /* foto de "Sobre mi" (la de la agenda) */
+
+  var root=document.getElementById('hw');
+  var fotos={portada:FOTO_PORTADA,sobre:FOTO_SOBRE_MI};
+  root.querySelectorAll('img[data-slot]').forEach(function(img){
+    var u=fotos[img.getAttribute('data-slot')];
+    if(u){img.src=u;}else{img.style.display='none';}
+  });
+  var toggle=root.querySelector('.nav-toggle'),menu=root.querySelector('#menu');
+  toggle.addEventListener('click',function(){var o=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');toggle.setAttribute('aria-expanded',false);});});
+  root.querySelector('#year').textContent=new Date().getFullYear();
+})();
+</script>
